@@ -1,0 +1,165 @@
+/* ================================================================
+   Day pages — faithwalkapp.com/day/N/ and /es/dia/N/
+   Source: marketing/site/day.css in the app repo, copied to
+   /assets/day.css by marketing/site/build-days.mjs. Edit it there.
+   Same palette and faces as the home page (index.html :root), so a reader
+   arriving from a share and then tapping the logo stays in one place.
+   Light only, like the home page.
+   ================================================================ */
+:root {
+  --purple: #6B4F8A;
+  --purple-light: #9575B5;
+  --purple-deep: #3D2E50;
+  --cream: #F7F5F2;
+  --cream-alt: #F0EDE8;
+  --ink: #2C2C2C;
+  --ink-soft: #5E5A63;
+  --ink-muted: #8E8A93;
+  --line: #E5E0DA;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans); color: var(--ink); background: var(--cream);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+
+/* ── Bar ── */
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; max-width: 760px; margin: 0 auto;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  font-weight: 700; font-size: 16px; letter-spacing: -.01em;
+}
+.brand img { border-radius: 8px; box-shadow: 0 2px 8px rgba(61,46,80,.18); }
+.bar-links { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; }
+.bar-links a { text-decoration: none; color: var(--ink-soft); }
+.bar-links a:hover { color: var(--purple); }
+.bar-links .pill {
+  color: #fff; background: var(--purple); padding: 8px 14px; border-radius: 999px;
+}
+.bar-links .pill:hover { color: #fff; background: var(--purple-deep); }
+/* "Descarga la app" wrapped onto two lines at 375px. One line, a little
+   tighter on phones; on the very narrowest the pill goes, since the same
+   offer sits in full further down the page. */
+.bar-links .pill { white-space: nowrap; }
+@media (max-width: 420px) {
+  .bar-links { gap: 12px; }
+  .bar-links .pill { padding: 8px 12px; }
+}
+@media (max-width: 359px) {
+  .bar-links .pill { display: none; }
+}
+
+/* ── The day ── */
+.day { max-width: 640px; margin: 0 auto; padding: 24px 16px 0; }
+.eyebrow {
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--purple);
+}
+.verse { margin: 18px 0 8px; }
+.verse p {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(30px, 7.4vw, 42px); line-height: 1.18;
+  color: var(--purple-deep); text-wrap: balance;
+}
+.verse footer { margin-top: 14px; }
+.verse cite {
+  font-style: normal; font-size: 14px; font-weight: 600;
+  letter-spacing: .06em; color: var(--ink-soft);
+}
+
+.beat { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.beat h2 { margin-bottom: 12px; }
+.reflection { font-size: 18px; line-height: 1.75; max-width: 62ch; }
+.prayer {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 23px; line-height: 1.45; color: var(--ink);
+}
+
+/* The word the reflection turns on. A citation, as in the app: the word
+   and where to check it — never a definition. */
+.word {
+  margin-top: 24px; padding: 18px 20px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+}
+.word .code { color: var(--ink-muted); letter-spacing: .04em; text-transform: none; font-weight: 500; }
+.word-term {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 30px; line-height: 1.2; color: var(--purple-deep); margin-top: 4px;
+}
+.word-link {
+  display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600;
+  color: var(--purple); text-decoration: none;
+}
+.word-link:hover { text-decoration: underline; }
+
+/* ── A reading plan — /plan/<id>/ and /es/plan/<id>/ ──
+   Built by build-plans.mjs. References only, never verse text. */
+.plan-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(44px, 10vw, 60px); line-height: 1.04;
+  color: var(--purple-deep); margin-top: 10px; text-wrap: balance;
+}
+.plan-focus { font-size: 18px; font-weight: 500; color: var(--purple); margin-top: 8px; }
+.plan-lead { font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin-top: 16px; max-width: 58ch; }
+.plan-days { list-style: none; margin-top: 30px; border-top: 1px solid var(--line); }
+.plan-days li {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 14px 2px; border-bottom: 1px solid var(--line);
+}
+.plan-days .n {
+  min-width: 56px; font-size: 12px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+}
+.plan-days .ref { font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.25; color: var(--purple-deep); }
+.open-app {
+  display: inline-block; margin-top: 20px; font-size: 14.5px; font-weight: 600;
+  color: rgba(255,255,255,.88); text-decoration: underline; text-underline-offset: 3px;
+}
+.open-app:hover { color: #fff; }
+.open-app:focus-visible { outline-color: #fff; }
+
+/* ── The offer ── */
+.get {
+  margin: 56px 0 0; padding: 32px 22px; text-align: center;
+  background: var(--purple-deep); color: #fff; border-radius: 22px;
+}
+.get img { border-radius: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.get h2 {
+  font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.15;
+  margin-top: 14px; text-wrap: balance;
+}
+.get p { margin: 10px auto 0; max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.82); }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  background: #fff; color: var(--purple-deep);
+  padding: 10px 18px 10px 14px; border-radius: 13px; text-align: left;
+  font-size: 16px; font-weight: 600; line-height: 1.15;
+}
+.badge:hover { background: var(--cream); }
+.badge:focus-visible { outline-color: #fff; }
+.badge svg { width: 24px; height: 24px; flex-shrink: 0; }
+.badge small { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .03em; opacity: .7; }
+
+/* ── Footer ── */
+.foot {
+  max-width: 640px; margin: 48px auto 0; padding: 24px 16px 40px;
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted);
+  display: grid; gap: 8px;
+}
+.foot a { text-decoration: none; color: var(--ink-soft); }
+.foot a:hover { color: var(--purple); }
+
+@media (min-width: 720px) {
+  .bar { padding: 20px 24px; }
+  .day { padding-top: 40px; }
+  .get { padding: 40px 32px; }
+}
