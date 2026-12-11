@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8BPU9QVBCP.com.faithwalkapp.faithwalk"],
+        "components": [
+          { "/": "/plan/?*", "comment": "A reading plan's page, as an invitation to read it together links to it" },
+          { "/": "/es/plan/?*", "comment": "The same page in Spanish" }
+        ]
+      }
+    ]
+  }
+}
